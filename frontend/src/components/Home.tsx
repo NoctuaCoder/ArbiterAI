@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAgent } from './AgentProvider';
-import { Send, Loader2, CheckCircle2, Circle, Trash2 } from 'lucide-react';
+import { Send, Loader2, CheckCircle2, Circle, Trash2, Cpu, Sparkles } from 'lucide-react';
 
 const Home: React.FC = () => {
     const { status, messages, isConnected, sendPrompt, clearMessages } = useAgent();
@@ -26,11 +26,11 @@ const Home: React.FC = () => {
     const getStatusColor = () => {
         switch (status) {
             case 'planning':
-                return 'bg-blue-500';
+                return 'bg-[#89b4fa] animate-pulse'; // Catppuccin Blue
             case 'executing':
-                return 'bg-yellow-500';
+                return 'bg-[#fab387] animate-pulse'; // Catppuccin Peach
             case 'idle':
-                return isConnected ? 'bg-green-500' : 'bg-red-500';
+                return isConnected ? 'bg-[#a6e3a1]' : 'bg-[#f38ba8]'; // Green / Red
             default:
                 return 'bg-gray-500';
         }
@@ -40,134 +40,127 @@ const Home: React.FC = () => {
         if (!isConnected) return 'Disconnected';
         switch (status) {
             case 'planning':
-                return 'Planning...';
+                return 'Planning Task...';
             case 'executing':
-                return 'Executing...';
+                return 'Executing Sandbox Agent...';
             case 'idle':
-                return 'Ready';
+                return 'Ready (Ollama Local)';
             default:
                 return 'Unknown';
         }
     };
 
     const formatContent = (content: string) => {
-        // Simple markdown-like formatting
-        return content
-            .split('\n')
-            .map((line, i) => {
-                // Bold text
-                line = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-                return <div key={i} dangerouslySetInnerHTML={{ __html: line || '<br/>' }} />;
-            });
+        try {
+            const parsed = JSON.parse(content);
+            if (typeof parsed === 'object' && parsed !== null) {
+                return (
+                    <pre className="bg-[#181825] p-3 rounded-lg text-xs overflow-x-auto text-[#cdd6f4] border border-[#313244]">
+                        {JSON.stringify(parsed, null, 2)}
+                    </pre>
+                );
+            }
+        } catch {
+            // Not JSON
+        }
+        return content;
     };
 
     return (
-        <div className="flex flex-col h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <div className="flex flex-col h-screen bg-[#1e1e2e] text-[#cdd6f4]">
             {/* Header */}
-            <header className="bg-gray-800/50 backdrop-blur-sm border-b border-gray-700 px-6 py-4">
-                <div className="max-w-6xl mx-auto flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="text-3xl">🦉</div>
-                        <div>
-                            <h1 className="text-2xl font-bold text-white">Anti-C Code Agent</h1>
-                            <p className="text-sm text-gray-400">Powered by Ollama LLM</p>
-                        </div>
+            <header className="glass-panel border-b border-[#313244] px-6 py-4 flex items-center justify-between z-10">
+                <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#89b4fa] to-[#cba6f7] flex items-center justify-center shadow-lg shadow-[#89b4fa]/20">
+                        <Cpu className="text-[#1e1e2e]" size={22} />
                     </div>
-
-                    <div className="flex items-center gap-4">
-                        {/* Status Indicator */}
+                    <div>
                         <div className="flex items-center gap-2">
-                            <div className={`w-3 h-3 rounded-full ${getStatusColor()} animate-pulse`} />
-                            <span className="text-sm text-gray-300">{getStatusText()}</span>
+                            <h1 className="font-bold text-lg text-white tracking-wide">ArbiterAI</h1>
+                            <span className="text-[10px] bg-[#cba6f7]/20 text-[#cba6f7] px-2 py-0.5 rounded-full font-semibold border border-[#cba6f7]/30 flex items-center gap-1">
+                                <Sparkles size={10} /> Noctua Prime
+                            </span>
                         </div>
-
-                        {/* Clear Button */}
-                        {messages.length > 0 && (
-                            <button
-                                onClick={clearMessages}
-                                className="p-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-300 transition-colors"
-                                title="Clear messages"
-                            >
-                                <Trash2 size={18} />
-                            </button>
-                        )}
+                        <p className="text-xs text-[#a6adc8]">Autonomous local code agent with Docker sandbox isolation</p>
                     </div>
+                </div>
+
+                <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2 bg-[#24273a] px-3 py-1.5 rounded-full border border-[#313244]">
+                        <span className={`w-2.5 h-2.5 rounded-full ${getStatusColor()}`} />
+                        <span className="text-xs font-medium text-[#cdd6f4]">{getStatusText()}</span>
+                    </div>
+
+                    <button
+                        onClick={clearMessages}
+                        title="Clear History"
+                        className="p-2 rounded-lg bg-[#24273a] hover:bg-[#313244] text-[#a6adc8] hover:text-white transition-colors border border-[#313244]"
+                    >
+                        <Trash2 size={18} />
+                    </button>
                 </div>
             </header>
 
-            {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto px-6 py-8">
-                <div className="max-w-4xl mx-auto space-y-4">
-                    {messages.length === 0 && (
-                        <div className="text-center py-12">
-                            <div className="text-6xl mb-4">🦉</div>
-                            <h2 className="text-2xl font-bold text-white mb-2">Welcome to Anti-C</h2>
-                            <p className="text-gray-400">
-                                Enter a coding task below and I'll create a plan and execute it for you.
-                            </p>
-                            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                                <button
-                                    onClick={() => setInput('Create a Python function to calculate fibonacci numbers')}
-                                    className="p-4 bg-gray-800 hover:bg-gray-700 rounded-lg text-left transition-colors border border-gray-700"
-                                >
-                                    <div className="text-sm text-gray-400 mb-1">Example</div>
-                                    <div className="text-white">Calculate Fibonacci numbers</div>
-                                </button>
-                                <button
-                                    onClick={() => setInput('Build a REST API with FastAPI')}
-                                    className="p-4 bg-gray-800 hover:bg-gray-700 rounded-lg text-left transition-colors border border-gray-700"
-                                >
-                                    <div className="text-sm text-gray-400 mb-1">Example</div>
-                                    <div className="text-white">Build a REST API</div>
-                                </button>
-                            </div>
+            {/* Chat / Execution Stream Area */}
+            <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4 max-w-5xl mx-auto w-full">
+                {messages.length === 0 ? (
+                    <div className="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-4">
+                        <div className="w-16 h-16 rounded-2xl bg-[#24273a] border border-[#313244] flex items-center justify-center text-[#89b4fa] shadow-xl">
+                            <Cpu size={32} />
                         </div>
-                    )}
-
-                    {messages.map((message) => (
+                        <h2 className="text-xl font-bold text-white">Welcome to ArbiterAI</h2>
+                        <p className="text-sm text-[#a6adc8] leading-relaxed">
+                            Describe a coding or engineering task below. ArbiterAI will plan the steps, execute commands in an isolated Docker sandbox, and solve your problem locally.
+                        </p>
+                        <div className="grid grid-cols-2 gap-2 w-full pt-4">
+                            <button
+                                onClick={() => sendPrompt('Refactor the python codebase and add unit tests')}
+                                className="p-3 text-left rounded-xl glass-card hover:border-[#89b4fa]/50 transition-all text-xs text-[#cdd6f4]"
+                            >
+                                🧪 Refactor & Test Codebase
+                            </button>
+                            <button
+                                onClick={() => sendPrompt('Analyze git repository status and suggest optimizations')}
+                                className="p-3 text-left rounded-xl glass-card hover:border-[#89b4fa]/50 transition-all text-xs text-[#cdd6f4]"
+                            >
+                                📊 Analyze Git Repo Status
+                            </button>
+                        </div>
+                    </div>
+                ) : (
+                    messages.map((message, index) => (
                         <div
-                            key={message.id}
-                            className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                            key={index}
+                            className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                         >
                             <div
-                                className={`max-w-3xl rounded-lg px-4 py-3 ${message.type === 'user'
-                                        ? 'bg-blue-600 text-white'
-                                        : message.type === 'result'
-                                            ? 'bg-gray-800 border border-gray-700 text-gray-100'
-                                            : 'bg-gray-800 text-gray-100'
-                                    }`}
+                                className={`max-w-3xl rounded-2xl p-4 shadow-xl ${
+                                    message.role === 'user'
+                                        ? 'bg-[#89b4fa] text-[#1e1e2e] font-medium'
+                                        : 'glass-card text-[#cdd6f4]'
+                                }`}
                             >
-                                {message.type === 'result' && (
-                                    <div className="flex items-center gap-2 mb-2 text-sm text-gray-400">
-                                        {message.success ? (
-                                            <CheckCircle2 size={16} className="text-green-500" />
-                                        ) : (
-                                            <Circle size={16} className="text-gray-500" />
-                                        )}
-                                        {message.stepNumber && message.totalSteps && (
-                                            <span>Step {message.stepNumber}/{message.totalSteps}</span>
-                                        )}
-                                    </div>
-                                )}
-
-                                <div className="whitespace-pre-wrap font-mono text-sm">
+                                <div className="flex items-center gap-2 mb-2 text-xs opacity-75">
+                                    <span className="font-semibold uppercase tracking-wider">
+                                        {message.role === 'user' ? 'You' : 'Arbiter Agent'}
+                                    </span>
+                                </div>
+                                <div className="whitespace-pre-wrap font-mono text-sm leading-relaxed">
                                     {formatContent(message.content)}
                                 </div>
-
-                                <div className="text-xs text-gray-500 mt-2">
+                                <div className="text-[10px] opacity-60 mt-2 text-right">
                                     {message.timestamp.toLocaleTimeString()}
                                 </div>
                             </div>
                         </div>
-                    ))}
-
-                    <div ref={messagesEndRef} />
-                </div>
+                    ))
+                )}
+                <div ref={messagesEndRef} />
             </div>
 
             {/* Input Area */}
-            <div className="bg-gray-800/50 backdrop-blur-sm border-t border-gray-700 px-6 py-4">
-                <form onSubmit={handleSubmit} className="max-w-4xl mx-auto">
+            <div className="glass-panel border-t border-[#313244] px-6 py-4">
+                <form onSubmit={handleSubmit} className="max-w-5xl mx-auto">
                     <div className="flex gap-3">
                         <input
                             type="text"
@@ -175,28 +168,28 @@ const Home: React.FC = () => {
                             onChange={(e) => setInput(e.target.value)}
                             placeholder={
                                 !isConnected
-                                    ? 'Connecting to server...'
+                                    ? 'Connecting to backend server...'
                                     : status !== 'idle'
-                                        ? 'Agent is busy...'
-                                        : 'Enter a coding task...'
+                                        ? 'Agent is working on task...'
+                                        : 'Describe a task for ArbiterAI (e.g. "Create a FastAPI endpoint for user auth")...'
                             }
                             disabled={!isConnected || status !== 'idle'}
-                            className="flex-1 bg-gray-900 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed border border-gray-700"
+                            className="flex-1 bg-[#181825] text-white rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-[#89b4fa] disabled:opacity-50 disabled:cursor-not-allowed border border-[#313244] placeholder-[#45475a]"
                         />
                         <button
                             type="submit"
                             disabled={!input.trim() || !isConnected || status !== 'idle'}
-                            className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:cursor-not-allowed text-white rounded-lg px-6 py-3 flex items-center gap-2 transition-colors"
+                            className="bg-[#89b4fa] hover:bg-[#b4befe] disabled:bg-[#313244] disabled:text-[#6c7086] disabled:cursor-not-allowed text-[#1e1e2e] font-semibold rounded-xl px-6 py-3.5 flex items-center gap-2 transition-all shadow-lg shadow-[#89b4fa]/20"
                         >
                             {status !== 'idle' ? (
                                 <>
                                     <Loader2 size={20} className="animate-spin" />
-                                    <span>Working...</span>
+                                    <span>Running...</span>
                                 </>
                             ) : (
                                 <>
                                     <Send size={20} />
-                                    <span>Send</span>
+                                    <span>Execute</span>
                                 </>
                             )}
                         </button>

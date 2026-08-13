@@ -1,33 +1,52 @@
-# ArbiterAI
-
-Local runtime for AI code agents. You describe a task; ArbiterAI plans, calls tools (shell, git, file ops, SQLite), and executes commands inside an ephemeral Docker container. LLM via Ollama — no cloud, no API costs.
-
-> **Status:** prototype. Last active push: November 2025. Not production-ready. Resuming development.
-
----
-
-## What it does
-
-- Accepts a natural-language task
-- Breaks it into steps using an LLM (Ollama locally, or any OpenAI-compatible endpoint)
-- Executes steps inside an isolated Docker sandbox
-- Exposes a web UI (React) and a REST API (FastAPI)
-- Electron wrapper available for desktop use
+<div align="center">
+  <h1 align="center">ArbiterAI</h1>
+  <p align="center"><b>Autonomous Local Code Agent with Docker Sandbox Isolation — Noctua Prime Edition</b></p>
+  <p align="center">
+    <img src="header-arbiter.svg" alt="ArbiterAI Banner" width="100%"/>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Status-Prime%20Stable-89b4fa?style=for-the-badge&logo=codeforces&logoColor=1e1e2e" />
+    <img src="https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7?style=for-the-badge&logo=palette&logoColor=1e1e2e" />
+    <img src="https://img.shields.io/badge/License-MIT-a6e3a1?style=for-the-badge&logo=opensourceinitiative&logoColor=1e1e2e" />
+  </p>
+</div>
 
 ---
 
-## Quick start
+## 🌟 Overview
+
+**ArbiterAI** is a local runtime and orchestration system for autonomous AI code agents. You describe a natural-language task; ArbiterAI plans the execution, calls tools (shell, git, file ops, database), and safely runs everything inside an ephemeral Docker container. Powered locally by **Ollama** — zero cloud dependencies, complete privacy, and zero API costs.
+
+Now updated to the **Noctua Prime Edition**, featuring a stunning **Catppuccin Mocha + Glassmorphism** web interface that matches the Noctua ecosystem (`noctua-niri` and `noctua-material`).
+
+---
+
+## ✨ Key Features
+
+- **Autonomous Agent Loop**: Breaks down complex programming tasks into structured reasoning and tool-calling steps.
+- **Docker Sandbox Isolation**: Every task executes in a secure, ephemeral container (`backend/Dockerfile.sandbox`).
+- **Noctua Prime UI**: React + Tailwind frontend styled with Catppuccin Mocha colors and gorgeous glassmorphism panels.
+- **Local LLM First**: Seamless integration with Ollama (supports `llama3`, `deepseek-coder`, etc.).
+- **Desktop Wrapper**: Optional Electron wrapper for native desktop deployment.
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# Clone the repository
 git clone https://github.com/NoctuaCoder/ArbiterAI.git
 cd ArbiterAI
+
+# Start with Docker Compose
 docker-compose up --build
 ```
 
-Requires: Docker, Docker Compose, Ollama running locally (`ollama serve`).
+### Requirements:
+- Docker & Docker Compose
+- Ollama running locally (`ollama serve`)
 
-Default model: `llama3`. Change in `backend/.env`:
-
+Configure your model in `backend/.env`:
 ```env
 OLLAMA_MODEL=llama3
 OLLAMA_BASE_URL=http://localhost:11434
@@ -35,68 +54,32 @@ OLLAMA_BASE_URL=http://localhost:11434
 
 ---
 
-## Stack
+## 🛠️ Stack
 
-| Layer | Tech |
+| Layer | Technology |
 |---|---|
 | **Orchestration** | Python · FastAPI · Celery |
-| **Sandbox** | Docker (ephemeral containers per task) |
-| **LLM** | Ollama (local) / OpenAI-compatible |
-| **Frontend** | React · TypeScript |
-| **Desktop** | Electron (optional wrapper) |
-| **Storage** | SQLite (task history) |
+| **Sandbox** | Docker (Ephemeral Containers) |
+| **LLM** | Ollama (Local) / OpenAI-Compatible API |
+| **Frontend** | React · TypeScript · Tailwind CSS (Catppuccin Mocha) |
+| **Desktop** | Electron |
+| **Storage** | SQLite (Task & History Persistence) |
 
 ---
 
-## Tools available to the agent
-
-- `shell` — run arbitrary bash commands inside the container
-- `git` — clone, commit, diff
-- `file_read` / `file_write` — read and write files in the workspace
-- `sqlite` — query a local database
-- `http` — make HTTP requests
-
----
-
-## Project layout
+## 📦 Project Structure
 
 ```
 .
-├── backend/          ← FastAPI server, agent loop, tool definitions
-├── frontend/         ← React UI
-├── electron-app/     ← optional desktop wrapper
+├── backend/          # FastAPI server, agent loop, tool definitions & sandbox manager
+├── frontend/         # React UI with Noctua Glassmorphism & Catppuccin Mocha theme
+├── electron-app/     # Native desktop wrapper
 ├── docker-compose.yml
-├── docs/
-│   ├── DOCKER_SANDBOX.md
-│   ├── CONTRIBUTING.md
-│   └── GITHUB_SETUP.md
-└── LICENSE
+└── docs/             # Setup and developer guides
 ```
 
 ---
 
-## Local LLM
-
-ArbiterAI is designed to run fully offline via [Ollama](https://ollama.com).
-For use with [voidkitty-llm](https://github.com/NoctuaCoder/voidkitty-llm) (in development):
-set `OLLAMA_BASE_URL` to the voidkitty-llm API endpoint once the HTTP layer is ready.
-
----
-
-## Roadmap
-
-- [x] Agent loop with tool calling
-- [x] Docker sandbox isolation
-- [x] React UI + FastAPI backend
-- [x] Ollama integration
-- [ ] Fix install on clean machine (deps audit)
-- [ ] Add screenshot / GIF demo
-- [ ] voidkitty-llm as LLM backend
-- [ ] Streaming task output to UI
-- [ ] Better error recovery in agent loop
-
----
-
-## License
+## 📄 License
 
 MIT — see [LICENSE](LICENSE).
