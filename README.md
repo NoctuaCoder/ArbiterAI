@@ -1,6 +1,6 @@
 <div align="center">
   <h1 align="center">ArbiterAI</h1>
-  <p align="center"><b>Autonomous Local Code Agent with Docker Sandbox Isolation — Noctua Prime Edition</b></p>
+  <p align="center"><b>Locally-run AI coding agents with Docker-based isolation.</b></p>
   <p align="center">
     <img src="header-arbiter.svg" alt="ArbiterAI Banner" width="100%"/>
   </p>
@@ -15,9 +15,9 @@
 
 ## 🌟 Overview
 
-**ArbiterAI** is a local runtime and orchestration system for autonomous AI code agents. You describe a natural-language task; ArbiterAI plans the execution, calls tools (shell, git, file ops, database), and safely runs everything inside an ephemeral Docker container. Powered locally by **Ollama** — zero cloud dependencies, complete privacy, and zero API costs.
+**ArbiterAI** is a local runtime and orchestration system for AI coding agents. You describe a task in natural language; ArbiterAI plans the execution, calls tools such as shell, Git, file operations, and database operations, then runs the work inside an ephemeral Docker container. It is designed to run locally with Ollama and isolated execution environments, without relying on paid API calls.
 
-Now updated to the **Noctua Prime Edition**, featuring a stunning **Catppuccin Mocha + Glassmorphism** web interface that matches the Noctua ecosystem (`noctua-niri` and `noctua-material`).
+The project includes a **Catppuccin Mocha and glassmorphism** web interface that shares visual components with the Noctua ecosystem (`noctua-niri` and `noctua-material`).
 
 ---
 
