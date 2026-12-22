@@ -1,13 +1,10 @@
 <div align="center">
-  <h1 align="center">ArbiterAI</h1>
-  <p align="center"><b>Locally-run AI coding agents with Docker-based isolation.</b></p>
-  <p align="center">
-    <img src="header-arbiter.svg" alt="ArbiterAI Banner" width="100%"/>
-  </p>
+  <img src="./assets/banner-flora.svg" alt="ArbiterAI Banner" width="100%"/>
+  <br/><br/>
   <p>
-    <img src="https://img.shields.io/badge/Status-Prime%20Stable-89b4fa?style=for-the-badge&logo=codeforces&logoColor=1e1e2e" />
-    <img src="https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7?style=for-the-badge&logo=palette&logoColor=1e1e2e" />
-    <img src="https://img.shields.io/badge/License-MIT-a6e3a1?style=for-the-badge&logo=opensourceinitiative&logoColor=1e1e2e" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-511c28?style=flat-square&logo=opensourceinitiative&logoColor=f5ebdf" alt="License: MIT" /></a>
+    <img src="https://img.shields.io/badge/runtime-Python%20%2B%20Docker-6b2838?style=flat-square&logo=docker&logoColor=f5ebdf" alt="Python + Docker" />
+    <img src="https://img.shields.io/badge/llm-Ollama%20Local-84374a?style=flat-square&logo=ollama&logoColor=f5ebdf" alt="Ollama Local" />
   </p>
 </div>
 
@@ -17,7 +14,7 @@
 
 **ArbiterAI** is a local runtime and orchestration system for AI coding agents. You describe a task in natural language; ArbiterAI plans the execution, calls tools such as shell, Git, file operations, and database operations, then runs the work inside an ephemeral Docker container. It is designed to run locally with Ollama and isolated execution environments, without relying on paid API calls.
 
-The project includes a **Catppuccin Mocha and glassmorphism** web interface that shares visual components with the Noctua ecosystem (`noctua-niri` and `noctua-material`).
+The project includes a dark web interface built with React and Tailwind CSS, designed as part of the open-source Noctua ecosystem alongside [`noctua-niri`](https://github.com/NoctuaCoder/noctua-niri) and [`voidkitty-llm`](https://github.com/NoctuaCoder/voidkitty-llm).
 
 ---
 
