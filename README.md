@@ -14,7 +14,7 @@
 
 **ArbiterAI** is a local runtime and orchestration system for AI coding agents. You describe a task in natural language; ArbiterAI plans the execution, calls tools such as shell, Git, file operations, and database operations, then runs the work inside an ephemeral Docker container. It is designed to run locally with Ollama and isolated execution environments, without relying on paid API calls.
 
-The project includes a dark web interface built with React and Tailwind CSS, designed as part of the open-source Noctua ecosystem alongside [`noctua-niri`](https://github.com/NoctuaCoder/noctua-niri) and [`voidkitty-llm`](https://github.com/NoctuaCoder/voidkitty-llm).
+The project includes a dark web interface built with React and Tailwind CSS, designed as part of the open-source Noctua ecosystem alongside [`noctua-niri`](https://github.com/NoctuaCoder/noctua-niri) and [`noctua-llm`](https://github.com/NoctuaCoder/noctua-llm).
 
 ---
 
