@@ -2,6 +2,7 @@
   <img src="./assets/banner-flora.svg" alt="ArbiterAI Banner" width="100%"/>
   <br/><br/>
   <p>
+    <a href="https://github.com/NoctuaCoder/ArbiterAI/actions/workflows/ci.yml"><img src="https://github.com/NoctuaCoder/ArbiterAI/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-511c28?style=flat-square&logo=opensourceinitiative&logoColor=f5ebdf" alt="License: MIT" /></a>
     <img src="https://img.shields.io/badge/runtime-Python%20%2B%20Docker-6b2838?style=flat-square&logo=docker&logoColor=f5ebdf" alt="Python + Docker" />
     <img src="https://img.shields.io/badge/llm-Ollama%20Local-84374a?style=flat-square&logo=ollama&logoColor=f5ebdf" alt="Ollama Local" />
